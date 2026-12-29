@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Latifa ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #080008;
+  overflow: hidden;
+  height: 100vh;
+  font-family: Arial, sans-serif;
+}
+
+.word {
+  position: absolute;
+  color: #ff8fc7;
+  font-size: 22px;
+  font-weight: bold;
+  white-space: nowrap;
+  text-shadow: 0 0 12px #ff1493;
+  animation: move 6s linear infinite;
+}
+
+@keyframes move {
+  0% {
+    transform: translate(0, 0) scale(.7);
+    opacity: 0;
+  }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% {
+    transform: translate(var(--x), var(--y)) scale(1.2);
+    opacity: 0;
+  }
+}
+
+.heart {
+  position: absolute;
+  bottom: -30px;
+  animation: fly 7s linear infinite;
+}
+
+@keyframes fly {
+  from {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  20% { opacity: 1; }
+  to {
+    transform: translateY(-110vh);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<script>
+const phrase = "Latifa lalakom ❤️";
+
+for (let i = 0; i < 8; i++) {
+  const word = document.createElement("div");
+
+  word.className = "word";
+  word.textContent = phrase;
+
+  word.style.left = Math.random() * 100 + "vw";
+  word.style.top = Math.random() * 100 + "vh";
+
+  word.style.setProperty("--x",
+    (Math.random() - 0.5) * 600 + "px");
+
+  word.style.setProperty("--y",
+    (Math.random() - 0.5) * 600 + "px");
+
+  word.style.animationDuration =
+    (5 + Math.random() * 5) + "s";
+
+  word.style.animationDelay =
+    (-Math.random() * 8) + "s";
+
+  document.body.appendChild(word);
+}
+
+for (let i = 0; i < 12; i++) {
+  const heart = document.createElement("div");
+
+  heart.className = "heart";
+  heart.textContent = "❤️";
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = "18px";
+  heart.style.animationDelay = -Math.random() * 7 + "s";
+
+  document.body.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
